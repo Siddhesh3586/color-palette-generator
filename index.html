@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RangDost — Color Palette Generator | Rang chuno, design banao</title>
+<meta name="description" content="RangDost is a free color palette generator: press space for fresh palettes, lock colours you love, copy HEX/RGB/HSL, check contrast, save palettes and export ready CSS variables.">
+<meta property="og:title" content="RangDost — Color Palette Generator">
+<meta property="og:description" content="Rang chuno, design banao. Lock, copy, save and export beautiful colour palettes in seconds.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171310">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171310'/%3E%3Crect x='10' y='14' width='9' height='36' rx='4' fill='%23E4572E'/%3E%3Crect x='21' y='14' width='9' height='36' rx='4' fill='%23F2B705'/%3E%3Crect x='32' y='14' width='9' height='36' rx='4' fill='%232E8B6E'/%3E%3Crect x='43' y='14' width='9' height='36' rx='4' fill='%23F4E9D8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top reveal">
+  <a class="brand" href="#" aria-label="RangDost home">
+    <span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>Rang<b>Dost</b></span>
+  </a>
+  <div class="top-actions">
+    <span class="stat-pill"><b id="genCount">0</b> palettes tried</span>
+    <span class="stat-pill"><b id="savedCount">0</b> saved</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="kicker">Colour palette generator</p>
+    <h1>Rang chuno,<br><em>design banao.</em></h1>
+    <p class="sub">Ek tap me paanch rang jo saath me jachte hain. Jo pasand aaye use lock karo, baaki badalte raho — phir HEX copy karo ya seedha CSS export kar lo.</p>
+    <div class="hero-cta">
+      <button class="btn primary" id="generateBtn" type="button">🎲 Naya palette <kbd>Space</kbd></button>
+      <button class="btn ghost" id="saveBtn" type="button">♥ Save palette</button>
+    </div>
+    <div class="modes" role="tablist" aria-label="Harmony mode" id="modeBar"></div>
+  </section>
+
+  <section class="palette reveal" id="palette" aria-label="Current colour palette"></section>
+  <p class="hint reveal">Tip: kisi rang pe tap = HEX copy · 🔒 lock = woh rang nahi badlega · <kbd>Space</kbd> = naya palette</p>
+
+  <section class="panel reveal" aria-labelledby="detailTitle">
+    <div class="panel-head">
+      <div><h2 id="detailTitle">Selected rang</h2><p id="detailSub">Upar kisi bhi rang ko select karo.</p></div>
+      <span class="chip" id="contrastChip">Contrast —</span>
+    </div>
+    <div class="detail-grid">
+      <div class="preview" id="preview">
+        <p class="preview-big">Aa</p>
+        <p class="preview-text">Yeh text is rang par aisa dikhega.</p>
+        <span class="preview-btn">Button sample</span>
+      </div>
+      <div>
+        <div class="formats" id="formats"></div>
+        <div class="sliders">
+          <label>Hue <input type="range" id="hSlider" min="0" max="360" step="1"><span id="hVal"></span></label>
+          <label>Saturation <input type="range" id="sSlider" min="0" max="100" step="1"><span id="sVal"></span></label>
+          <label>Lightness <input type="range" id="lSlider" min="0" max="100" step="1"><span id="lVal"></span></label>
+        </div>
+        <h3 class="mini">Shades &amp; tints</h3>
+        <div class="shades" id="shades"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="exportTitle">
+    <div class="panel-head">
+      <div><h2 id="exportTitle">Export</h2><p>Developer-ready output, ek tap me copy.</p></div>
+    </div>
+    <div class="export-tabs" id="exportTabs" role="tablist" aria-label="Export format">
+      <button type="button" data-fmt="css" class="active">CSS variables</button>
+      <button type="button" data-fmt="tailwind">Tailwind</button>
+      <button type="button" data-fmt="json">JSON</button>
+      <button type="button" data-fmt="gradient">Gradient</button>
+    </div>
+    <pre class="code" id="exportCode" tabindex="0"></pre>
+    <div class="row">
+      <button class="btn primary small" id="copyExport" type="button">Copy export</button>
+      <button class="btn ghost small" id="downloadPng" type="button">⬇ PNG strip</button>
+      <button class="btn ghost small" id="shareBtn" type="button">Share palette</button>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="savedTitle">
+    <div class="panel-head">
+      <div><h2 id="savedTitle">Saved palettes</h2><p>Browser me hi saved hain — account nahi chahiye.</p></div>
+      <button class="btn ghost small" id="clearSaved" type="button">Clear all</button>
+    </div>
+    <div class="saved-grid" id="savedGrid"></div>
+    <div class="empty" id="savedEmpty">
+      <p class="empty-icon" aria-hidden="true">🎨</p>
+      <p><b>Abhi kuch saved nahi hai.</b><br>Jo palette dil ko bhaaye, upar ♥ Save dabao — yahan aa jayega.</p>
+    </div>
+  </section>
+
+  <section class="panel reveal">
+    <h2>Curated shuruaat</h2>
+    <p class="panel-sub">Haath se chune hue palettes — tap karo, wahi se shuru karo.</p>
+    <div class="saved-grid" id="curatedGrid"></div>
+  </section>
+</main>
+
+<footer class="reveal">
+  <p><b>RangDost</b> — rang chuno, design banao. Sab kuch tumhare browser me chalta hai; koi data bahar nahi jaata.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
