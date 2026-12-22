@@ -145,7 +145,7 @@ function exportText(){
   const p=palette;
   if(exportFmt==='css')return ':root {\n'+p.map((c,i)=>`  --rang-${i+1}: ${c};`).join('\n')+'\n}';
   if(exportFmt==='tailwind')return 'colors: {\n  rang: {\n'+p.map((c,i)=>`    ${(i+1)*100}: '${c}',`).join('\n')+'\n  }\n}';
-  if(exportFmt==='json')return JSON.stringify({name:'RangDost palette',colors:p},null,2);
+  if(exportFmt==='json')return JSON.stringify({name:'Chroma Studio palette',colors:p},null,2);
   return `background: linear-gradient(90deg, ${p.join(', ')});`;
 }
 function renderExport(){$('#exportCode').textContent=exportText();}
@@ -216,12 +216,12 @@ $('#downloadPng').onclick=()=>{
     ctx.fillStyle=textOn(c); ctx.font='bold 44px system-ui'; ctx.textAlign='center';
     ctx.fillText(c,i*300+150,540);
   });
-  const a=document.createElement('a'); a.download='rangdost-palette.png'; a.href=cv.toDataURL('image/png'); a.click();
+  const a=document.createElement('a'); a.download='chroma-studio-palette.png'; a.href=cv.toDataURL('image/png'); a.click();
   toast('⬇ PNG download ho gaya');
 };
 $('#shareBtn').onclick=async()=>{
-  const text='Mera RangDost palette: '+palette.join(' ')+' — '+location.href;
-  if(navigator.share){try{await navigator.share({title:'RangDost palette',text});}catch(e){}}
+  const text='Mera Chroma Studio palette: '+palette.join(' ')+' — '+location.href;
+  if(navigator.share){try{await navigator.share({title:'Chroma Studio palette',text});}catch(e){}}
   else copyText(text,'Share text copy ho gaya');
 };
 document.addEventListener('keydown',e=>{

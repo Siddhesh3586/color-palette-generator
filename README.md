@@ -1,4 +1,4 @@
-# RangDost — Color Palette Generator
+# Chroma Studio — Color Palette Generator
 
 **Rang chuno, design banao.** A free, mobile-first colour palette generator that runs entirely in your browser.
 
